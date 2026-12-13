@@ -1,69 +1,979 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Little World for Rimi</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffeaf2">
+<title>A Little World for Rimi 💗</title>
+
 <style>
-:root{--pink:#f5a8c8;--rose:#c65d8d;--cream:#fffaf7;--lav:#eee9fb;--ink:#67495a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff1f6,#f7f2ff 55%,#fffaf2);font-family:Georgia,"Noto Serif Bengali",serif;color:var(--ink);min-height:100vh}
-main{width:min(760px,92%);margin:22px auto 50px}.top{text-align:center;padding:22px 8px}.top .flower{font-size:26px;letter-spacing:10px}.top h1{font-size:clamp(30px,7vw,48px);color:var(--rose);margin:12px 0 6px}.top p{margin:0;color:#9c7890}
-.card{background:#ffffffdf;border:1px solid #f5d7e4;border-radius:26px;padding:clamp(18px,5vw,34px);box-shadow:0 14px 45px #9c6a8515;backdrop-filter:blur(8px)}
-.progress{height:6px;background:#f8e3ec;border-radius:9px;overflow:hidden;margin-bottom:22px}.progress span{display:block;height:100%;width:5%;background:linear-gradient(90deg,#e9a7c4,#b9a9e8);transition:width .35s}
-.step{display:none;animation:fade .45s ease}.step.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-h2{text-align:center;color:var(--rose);font-weight:normal;font-size:clamp(23px,5vw,30px);margin:8px 0 16px}
-p{line-height:1.85}.center{text-align:center}.tag{display:block;text-align:center;color:#ad8199;font:12px system-ui;letter-spacing:2px;text-transform:uppercase}
-button{border:0;border-radius:30px;padding:12px 22px;margin:8px 5px;background:linear-gradient(120deg,#e99cbd,#c4b3e8);color:white;font-size:15px;cursor:pointer;box-shadow:0 5px 14px #d9a9c51f}
-button.soft{background:#f9eaf1;color:#9e587b;box-shadow:none}.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.choices button{min-width:125px}
-#heart{font-size:74px;display:inline-grid;place-items:center;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff,#fae5ef);border:1px solid #f4d4e2;touch-action:none;user-select:none;cursor:pointer}
-#heart:active{transform:scale(.97)}#meter{height:9px;background:#f5e2ec;border-radius:9px;overflow:hidden;max-width:280px;margin:14px auto}#meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0a1c2,#b9a8e7)}
-#pct{color:var(--rose);font:14px system-ui}
-.lovebox{height:300px;overflow:auto;background:#fffafd;border:1px solid #f2dce7;border-radius:18px;padding:12px}.lovebox div{padding:5px 8px;border-bottom:1px solid #f8edf2;font:15px system-ui;color:#805d70}
-.photo-frame{margin:20px auto;padding:12px;max-width:520px;border:1px solid #edc9d9;border-radius:22px;background:#fff8fb;box-shadow:0 8px 24px #b68aa51a}
-.photo-frame img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:13px;min-height:150px;background:#f9edf3}
-.photo-caption{text-align:center;color:#a16c87;font-style:italic}
-.poem,.letter{white-space:pre-line;background:#fff8fb;border:1px solid #f4e0e9;border-radius:18px;padding:18px;line-height:2}
-.letter{font-size:16px}.sign{text-align:right;color:var(--rose);font-style:italic}
-small.note{display:block;text-align:center;color:#9d8492;line-height:1.6}
-footer{text-align:center;color:#a78b9b;font:12px system-ui;margin-top:20px}
+/* =========================================
+   01. COLOR SYSTEM
+========================================= */
+
+:root {
+  --pink: #f6a8c8;
+  --pink-dark: #cf6e99;
+  --pink-light: #fff0f6;
+  --rose: #b95782;
+  --lavender: #c9b9ed;
+  --lavender-light: #f1edff;
+  --cream: #fffaf5;
+  --white: #ffffff;
+  --ink: #68495a;
+  --muted: #a17f91;
+  --border: #f3d8e5;
+  --shadow: 0 18px 50px rgba(164, 103, 135, .12);
+  --radius: 26px;
+}
+
+/* =========================================
+   02. RESET AND BASE
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: Georgia, "Noto Serif Bengali", serif;
+  background:
+    radial-gradient(circle at 10% 10%, #ffe0ed 0, transparent 28%),
+    radial-gradient(circle at 90% 25%, #e8e0ff 0, transparent 30%),
+    linear-gradient(135deg, #fff2f7, #f7f1ff, #fffaf2);
+}
+
+/* =========================================
+   03. BACKGROUND DECORATIONS
+========================================= */
+
+.background-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.glow {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: .35;
+}
+
+.glow-one {
+  background: #ffb9d5;
+  top: 5%;
+  left: -90px;
+}
+
+.glow-two {
+  background: #cbb9ff;
+  right: -100px;
+  top: 45%;
+}
+
+.glow-three {
+  background: #ffe0b9;
+  bottom: -100px;
+  left: 30%;
+}
+
+/* =========================================
+   04. FLOATING HEARTS
+========================================= */
+
+.floating-heart {
+  position: fixed;
+  bottom: -40px;
+  font-size: 18px;
+  opacity: 0;
+  pointer-events: none;
+  animation: floatUp 10s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .45;
+  }
+
+  85% {
+    opacity: .35;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   05. MAIN LAYOUT
+========================================= */
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(780px, 92%);
+  margin: 24px auto 45px;
+}
+
+.top {
+  text-align: center;
+  padding: 25px 10px 30px;
+}
+
+.flower {
+  font-size: 27px;
+  letter-spacing: 9px;
+  margin-bottom: 12px;
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.top h1 {
+  color: var(--rose);
+  font-size: clamp(31px, 7vw, 49px);
+  line-height: 1.2;
+  margin-bottom: 10px;
+  text-shadow: 0 4px 18px #e9a8c333;
+}
+
+.top p {
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: .4px;
+}
+
+/* =========================================
+   06. MAIN CARD
+========================================= */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .83);
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: var(--radius);
+  padding: clamp(18px, 5vw, 36px);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f2b5d0,
+    #c7b6ed,
+    transparent
+  );
+}
+
+/* =========================================
+   07. PROGRESS BAR
+========================================= */
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font: 12px system-ui, sans-serif;
+}
+
+.progress {
+  height: 8px;
+  width: 100%;
+  background: #f8e6ee;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.progress span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ed9fbe, #c1a8eb);
+  transition: width .5s ease;
+}
+
+/* =========================================
+   08. STEP ANIMATION
+========================================= */
+
+.step {
+  display: none;
+  animation: stepAppear .55s ease;
+}
+
+.step.active {
+  display: block;
+}
+
+@keyframes stepAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tag {
+  display: block;
+  text-align: center;
+  color: #b17c99;
+  font: 11px system-ui, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h2 {
+  text-align: center;
+  color: var(--rose);
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: normal;
+  line-height: 1.5;
+  margin: 8px 0 18px;
+}
+
+p {
+  line-height: 1.9;
+  margin: 10px 0;
+}
+
+.center {
+  text-align: center;
+}
+
+.note {
+  display: block;
+  text-align: center;
+  color: #a48b99;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+
+/* =========================================
+   09. BUTTON DESIGN
+========================================= */
+
+button {
+  border: 0;
+  outline: none;
+  border-radius: 30px;
+  padding: 13px 23px;
+  margin: 7px 5px;
+  background: linear-gradient(120deg, #e99cbd, #c4b3e8);
+  color: white;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(203, 142, 177, .18);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    filter .25s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(203, 142, 177, .25);
+  filter: brightness(1.03);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button:disabled {
+  opacity: .7;
+  cursor: default;
+  transform: none;
+}
+
+button.soft {
+  background: #f9eaf1;
+  color: #9e587b;
+  box-shadow: none;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.choices button {
+  min-width: 125px;
+  max-width: 100%;
+  background: linear-gradient(135deg, #f3b1cc, #c7b7ed);
+}
+
+.choices button.selected {
+  background: linear-gradient(135deg, #bd83aa, #a999d7);
+}
+
+/* =========================================
+   10. HEART HOLDING SECTION
+========================================= */
+
+.heart-area {
+  text-align: center;
+  padding: 15px 0 5px;
+}
+
+#heart {
+  display: inline-grid;
+  place-items: center;
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #fbe2ed);
+  border: 2px solid #f4cddd;
+  box-shadow:
+    0 10px 35px #e7a9c733,
+    inset 0 0 20px #ffffff;
+  color: #dc82ac;
+  font-size: 83px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  transition: transform .2s ease;
+}
+
+#heart:active {
+  transform: scale(.94);
+}
+
+#heart.completed {
+  color: #d65f98;
+  animation: heartBeat .8s ease;
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(1.16);
+  }
+
+  60% {
+    transform: scale(.96);
+  }
+}
+
+#meter {
+  height: 10px;
+  background: #f5e2ec;
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 290px;
+  margin: 18px auto 10px;
+}
+
+#meter span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f0a1c2, #b9a8e7);
+  transition: width .1s linear;
+}
+
+#pct {
+  color: var(--rose);
+  font: 14px system-ui, sans-serif;
+  font-weight: bold;
+}
+
+#heartStatus {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* =========================================
+   11. LOVE YOU LIST
+========================================= */
+
+.love-pill {
+  display: table;
+  margin: 15px auto;
+  padding: 7px 16px;
+  border-radius: 30px;
+  background: #fceaf2;
+  color: #a65f83;
+  font: 12px system-ui, sans-serif;
+}
+
+.lovebox {
+  height: 320px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  background: linear-gradient(145deg, #fffafd, #fff4f8);
+  border: 1px solid #f2dce7;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: inset 0 2px 8px #e9c7d51c;
+}
+
+.lovebox::-webkit-scrollbar {
+  width: 7px;
+}
+
+.lovebox::-webkit-scrollbar-thumb {
+  background: #e9b5ce;
+  border-radius: 20px;
+}
+
+.lovebox div {
+  padding: 7px 9px;
+  border-bottom: 1px solid #f8edf2;
+  font: 14px system-ui, sans-serif;
+  color: #805d70;
+  transition: background .2s ease;
+}
+
+.lovebox div:hover {
+  background: #fff0f6;
+}
+
+.lovebox div:nth-child(odd) {
+  background: rgba(255, 255, 255, .5);
+}
+
+/* =========================================
+   12. PHOTO FRAME
+========================================= */
+
+.photo-frame {
+  width: 100%;
+  max-width: 440px;
+  margin: 22px auto;
+  padding: 12px;
+  border: 1px solid #edc9d9;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #fff, #fff3f8);
+  box-shadow: 0 12px 30px #b68aa526;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  min-height: 150px;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #f9edf3;
+}
+
+.photo-caption {
+  text-align: center;
+  color: #a16c87;
+  font-style: italic;
+  padding: 8px 4px 2px;
+}
+
+.janu {
+  color: var(--rose);
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+.kiss {
+  color: #b57b98;
+  font-size: 13px;
+}
+
+/* =========================================
+   13. POEM AND LETTER
+========================================= */
+
+.poem {
+  white-space: pre-line;
+  background: linear-gradient(145deg, #fff8fb, #f9f5ff);
+  border: 1px solid #f4e0e9;
+  border-radius: 20px;
+  padding: 22px 14px;
+  line-height: 2.2;
+  margin: 18px 0;
+  box-shadow: 0 6px 20px #e8d1df20;
+}
+
+.letter {
+  white-space: pre-line;
+  background: linear-gradient(145deg, #fff9fb, #fffaf7);
+  border: 1px solid #f4e0e9;
+  border-radius: 20px;
+  padding: clamp(16px, 4vw, 25px);
+  line-height: 2;
+  font-size: 15px;
+  text-align: left;
+  box-shadow: 0 6px 20px #e8d1df20;
+}
+
+.sign {
+  text-align: right;
+  color: var(--rose);
+  font-style: italic;
+  line-height: 1.9;
+  margin-top: 18px;
+  font-size: 17px;
+}
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+footer {
+  text-align: center;
+  color: #a78b9b;
+  font: 12px system-ui, sans-serif;
+  margin-top: 22px;
+  padding: 10px;
+}
+
+.footer-heart {
+  color: #d77fa5;
+}
+
+/* =========================================
+   15. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  main {
+    width: 94%;
+    margin-top: 12px;
+  }
+
+  .top {
+    padding: 20px 5px 24px;
+  }
+
+  .top h1 {
+    font-size: 34px;
+  }
+
+  .card {
+    padding: 19px 15px;
+    border-radius: 22px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  button {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  .choices {
+    gap: 5px;
+  }
+
+  .choices button {
+    min-width: 110px;
+    flex: 1 1 42%;
+    padding: 12px 8px;
+  }
+
+  #heart {
+    width: 140px;
+    height: 140px;
+    font-size: 75px;
+  }
+
+  .lovebox {
+    height: 290px;
+  }
+
+  .letter {
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  .poem {
+    font-size: 14px;
+    padding: 18px 10px;
+  }
+
+  .photo-frame {
+    padding: 9px;
+  }
+}
+
+/* =========================================
+   16. REDUCED MOTION SUPPORT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- Background decoration -->
+<div class="background-glow">
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+  <div class="glow glow-three"></div>
+</div>
+
+<!-- Floating hearts -->
+<div id="floatingHearts" aria-hidden="true"></div>
+
 <main>
-<header class="top"><div class="flower">🌷 ✧ 💗 ✧ 🌷</div><h1>For My Dear Rimi</h1><p>A little surprise made with love by Shuvo</p></header>
+
+<!-- =========================================
+     WEBSITE HEADER
+========================================= -->
+
+<header class="top">
+  <div class="flower">🌷 ✧ 💗 ✧ 🌷</div>
+  <h1>For My Dear Rimi</h1>
+  <p>A little surprise made with love by Shuvo</p>
+</header>
+
 <div class="card">
-<div class="progress"><span id="progress"></span></div>
 
-<section class="step active center">
-<span class="tag">A little beginning · 1</span><h2>Touch the heart, Rimi 💗</h2>
-<p>হার্টটার ওপর আঙুল দিয়ে ৫ সেকেন্ড ধরে রাখো। ০ থেকে ১০০% হলে পরের ধাপ নিজে থেকেই খুলে যাবে।</p>
-<div id="heart" role="button" aria-label="Press and hold the heart">♡</div>
-<div id="meter"><span id="fill"></span></div><div id="pct">0%</div><small class="note">আঙুল ছেড়ে দিলে আবার শুরু হবে।</small>
-</section>
+  <!-- Progress -->
+  <div class="progress-info">
+    <span id="stepLabel">Step 1 of 11</span>
+    <span id="stepPercent">9%</span>
+  </div>
 
-<section class="step"><span class="tag">A little question · 2</span><h2>আমাকে কতটা পছন্দ করো? 🥰</h2><div class="choices"><button onclick="choose(this)">অনেক অনেক 💗</button><button onclick="choose(this)">ভীষণ বেশি 🌷</button><button onclick="choose(this)">কথায় বোঝাতে পারব না 💞</button></div></section>
-<section class="step"><span class="tag">A little question · 3</span><h2>আমার কোন জিনিসটা তোমার বেশি ভালো লাগে? 🌸</h2><div class="choices"><button onclick="choose(this)">আমার কথা 😊</button><button onclick="choose(this)">আমার যত্ন 💌</button><button onclick="choose(this)">আমার পাগলামি 😄</button><button onclick="choose(this)">সবকিছুই 💗</button></div></section>
-<section class="step"><span class="tag">A little question · 4</span><h2>আমাদের সবচেয়ে সুন্দর স্মৃতি কোনটা? ✨</h2><div class="choices"><button onclick="choose(this)">আমাদের প্রথম দেখা 🥹</button><button onclick="choose(this)">আমাদের কথা বলা 💬</button><button onclick="choose(this)">একসঙ্গে হাসা 🌷</button><button onclick="choose(this)">সব স্মৃতিই 💞</button></div></section>
-<section class="step"><span class="tag">A little question · 5</span><h2>আমার সঙ্গে কোথায় ঘুরতে যেতে চাও? 🌍</h2><div class="choices"><button onclick="choose(this)">সমুদ্রের ধারে 🌊</button><button onclick="choose(this)">পাহাড়ে ⛰️</button><button onclick="choose(this)">ফুলের বাগানে 🌼</button><button onclick="choose(this)">যেখানে তুমি আছো ❤️</button></div></section>
-<section class="step"><span class="tag">A little question · 6</span><h2>আমার জন্য একটা মিষ্টি কথা বলবে? 💌</h2><div class="choices"><button onclick="choose(this)">তুমি আমার প্রিয় 💗</button><button onclick="choose(this)">তোমাকে মিস করি 🥺</button><button onclick="choose(this)">সবসময় ভালো থেকো 🌷</button><button onclick="choose(this)">অনেক ভালোবাসি ❤️</button></div></section>
+  <div class="progress">
+    <span id="progress"></span>
+  </div>
 
-<section class="step"><span class="tag">A thousand little reminders · 7</span><h2>1000 Times, I Love You 💗</h2><p class="center">প্রতিটি লাইনে তোমার জন্য একটু করে ভালোবাসা।</p><div class="lovebox" id="lovebox"></div><p class="center">এক হাজারবার বললেও ভালোবাসা ফুরাবে না। 🌙</p><div class="center"><button onclick="next()">আমাদের ছবির পাতায় যাও →</button></div></section>
+  <!-- =======================================
+       STEP 1: HEART
+  ======================================== -->
 
-<section class="step"><span class="tag">Our little memory · 8</span><h2>এক ফ্রেমে তুমি আর আমি 📷</h2>
-<div class="photo-frame"><img id="couplePhoto" src="PASTE_YOUR_PHOTO_LINK_HERE" alt="আমাদের ছবি" onerror="this.style.display='none'"><p class="photo-caption">তুমি, আমি আর আমাদের ছোট্ট পৃথিবী। 💗</p></div>
-<p class="center"> <b><img
-  src="https://i.ibb.co.com/8g7JMNG2/73125d60fd2d43af82d5ef70a531974b.webp"
-  alt="Our Photo"
-  style="width:100%; max-width:320px; height:300px; object-fit:cover; border-radius:24px; display:block; margin:20px auto;"
-></b> Janu </p>
-<small class="note"> Ummmmmmaaah💋 </small>
-<div class="center"><button onclick="next()">দূরত্বের প্রথম ছন্দ →</button></div></section>
+  <section class="step active center">
 
-<section class="step"><span class="tag">Miles apart, close at heart · 9</span><h2>দূরত্বের মাঝেও তুমি ❤️</h2><div class="poem center">তুমি দূরে, তবুও মনের খুব কাছে,<br>তোমার কথা ভাবলেই মনটা হাসে।<br>মাঝখানে দূরত্ব, তবুও ভালোবাসা কমে না,<br>তোমাকে ছাড়া আমার গল্প পূর্ণ হয় না। ❤️</div><div class="center"><button onclick="next()">আরেকটি ছন্দ →</button></div></section>
-<section class="step"><span class="tag">One day, together · 10</span><h2>একদিন দূরত্ব হার মানবে 🌙</h2><div class="poem center">হাজার মাইল দূরে থেকেও তুমি আমার আপন,<br>প্রতিটি দিন তোমায় ঘিরেই সাজাই স্বপ্নের জীবন।<br>দেখা হয় না প্রতিদিন, কথা হয় মনের ভাষায়,<br>একদিন সব দূরত্ব হারাবে আমাদের ভালোবাসায়। 💗</div><div class="center"><button onclick="next()">শেষ চিঠিটা খোলো 💌</button></div></section>
+    <span class="tag">A little beginning · 1</span>
 
-<section class="step"><span class="tag">A letter from Shuvo · 11</span><h2>প্রিয় Rimi, আমার দূরের সবচেয়ে কাছের মানুষ ❤️</h2>
-<div class="letter">জানো Rimi, কখনো কখনো ভাবি, একটা মানুষ কীভাবে এত দূরে থেকেও কারও জীবনের এতটা কাছের হয়ে যেতে পারে! তুমি আমার থেকে কত দূরে, অথচ আমার প্রতিদিনের ভাবনা, হাসি, স্বপ্ন আর অনুভূতির কতটা জুড়ে আছো, সেটা হয়তো তোমাকে বলে বোঝাতে পারব না।
+    <h2>Touch the heart, Rimi 💗</h2>
+
+    <p>
+      হার্টটার ওপর আঙুল দিয়ে ৫ সেকেন্ড ধরে রাখো।
+      ০ থেকে ১০০% হলে পরের ধাপ নিজে থেকেই খুলে যাবে।
+    </p>
+
+    <div class="heart-area">
+
+      <div
+        id="heart"
+        role="button"
+        tabindex="0"
+        aria-label="Press and hold the heart"
+      >♡</div>
+
+      <div id="meter">
+        <span id="fill"></span>
+      </div>
+
+      <div id="pct">0%</div>
+
+      <div id="heartStatus">
+        হার্টটা ৫ সেকেন্ড ধরে রাখো 💗
+      </div>
+
+    </div>
+
+    <small class="note">
+      আঙুল ছেড়ে দিলে আবার শুরু হবে।
+    </small>
+
+  </section>
+
+  <!-- =======================================
+       STEP 2: QUESTION
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">A little question · 2</span>
+
+    <h2>আমাকে কতটা পছন্দ করো? 🥰</h2>
+
+    <div class="choices">
+      <button onclick="choose(this)">অনেক অনেক 💗</button>
+      <button onclick="choose(this)">ভীষণ বেশি 🌷</button>
+      <button onclick="choose(this)">কথায় বোঝাতে পারব না 💞</button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 3: QUESTION
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">A little question · 3</span>
+
+    <h2>আমার কোন জিনিসটা তোমার বেশি ভালো লাগে? 🌸</h2>
+
+    <div class="choices">
+      <button onclick="choose(this)">আমার কথা 😊</button>
+      <button onclick="choose(this)">আমার যত্ন 💌</button>
+      <button onclick="choose(this)">আমার পাগলামি 😄</button>
+      <button onclick="choose(this)">সবকিছুই 💗</button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 4: QUESTION
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">A little question · 4</span>
+
+    <h2>আমাদের সবচেয়ে সুন্দর স্মৃতি কোনটা? ✨</h2>
+
+    <div class="choices">
+      <button onclick="choose(this)">আমাদের প্রথম দেখা 🥹</button>
+      <button onclick="choose(this)">আমাদের কথা বলা 💬</button>
+      <button onclick="choose(this)">একসঙ্গে হাসা 🌷</button>
+      <button onclick="choose(this)">সব স্মৃতিই 💞</button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 5: QUESTION
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">A little question · 5</span>
+
+    <h2>আমার সঙ্গে কোথায় ঘুরতে যেতে চাও? 🌍</h2>
+
+    <div class="choices">
+      <button onclick="choose(this)">সমুদ্রের ধারে 🌊</button>
+      <button onclick="choose(this)">পাহাড়ে ⛰️</button>
+      <button onclick="choose(this)">ফুলের বাগানে 🌼</button>
+      <button onclick="choose(this)">যেখানে তুমি আছো ❤️</button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 6: QUESTION
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">A little question · 6</span>
+
+    <h2>আমার জন্য একটা মিষ্টি কথা বলবে? 💌</h2>
+
+    <div class="choices">
+      <button onclick="choose(this)">তুমি আমার প্রিয় 💗</button>
+      <button onclick="choose(this)">তোমাকে মিস করি 🥺</button>
+      <button onclick="choose(this)">সবসময় ভালো থেকো 🌷</button>
+      <button onclick="choose(this)">অনেক ভালোবাসি ❤️</button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 7: 1000 LOVE YOU
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">A thousand little reminders · 7</span>
+
+    <h2>1000 Times, I Love You 💗</h2>
+
+    <p class="center">
+      প্রতিটি লাইনে তোমার জন্য একটু করে ভালোবাসা।
+    </p>
+
+    <div class="love-pill">
+      ✨ 1000 Little Reminders ✨
+    </div>
+
+    <div class="lovebox" id="lovebox"></div>
+
+    <p class="center">
+      এক হাজারবার বললেও ভালোবাসা ফুরাবে না। 🌙
+    </p>
+
+    <div class="center">
+      <button onclick="next()">
+        আমাদের ছবির পাতায় যাও →
+      </button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 8: PHOTO
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">Our little memory · 8</span>
+
+    <h2>এক ফ্রেমে তুমি আর আমি 📷</h2>
+
+    <div class="photo-frame">
+
+      <img
+        id="couplePhoto"
+        src="https://i.ibb.co.com/8g7JMNG2/73125d60fd2d43af82d5ef70a531974b.webp"
+        alt="আমাদের ছবি"
+      >
+
+      <p class="photo-caption">
+        তুমি, আমি আর আমাদের ছোট্ট পৃথিবী। 💗
+      </p>
+
+    </div>
+
+    <p class="center janu">
+      Janu ❤️
+    </p>
+
+    <small class="note kiss">
+      Ummmmmmaaah💋
+    </small>
+
+    <div class="center">
+      <button onclick="next()">
+        দূরত্বের প্রথম ছন্দ →
+      </button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 9: FIRST POEM
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">Miles apart, close at heart · 9</span>
+
+    <h2>দূরত্বের মাঝেও তুমি ❤️</h2>
+
+    <div class="poem center">
+তুমি দূরে, তবুও মনের খুব কাছে,
+তোমার কথা ভাবলেই মনটা হাসে।
+মাঝখানে দূরত্ব, তবুও ভালোবাসা কমে না,
+তোমাকে ছাড়া আমার গল্প পূর্ণ হয় না। ❤️
+    </div>
+
+    <div class="center">
+      <button onclick="next()">
+        আরেকটি ছন্দ →
+      </button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 10: SECOND POEM
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">One day, together · 10</span>
+
+    <h2>একদিন দূরত্ব হার মানবে 🌙</h2>
+
+    <div class="poem center">
+হাজার মাইল দূরে থেকেও তুমি আমার আপন,
+প্রতিটি দিন তোমায় ঘিরেই সাজাই স্বপ্নের জীবন।
+দেখা হয় না প্রতিদিন, কথা হয় মনের ভাষায়,
+একদিন সব দূরত্ব হারাবে আমাদের ভালোবাসায়। 💗
+    </div>
+
+    <div class="center">
+      <button onclick="next()">
+        শেষ চিঠিটা খোলো 💌
+      </button>
+    </div>
+
+  </section>
+
+  <!-- =======================================
+       STEP 11: FINAL LETTER
+  ======================================== -->
+
+  <section class="step">
+
+    <span class="tag">A letter from Shuvo · 11</span>
+
+    <h2>প্রিয় Rimi, আমার দূরের সবচেয়ে কাছের মানুষ ❤️</h2>
+
+    <div class="letter">জানো Rimi, কখনো কখনো ভাবি, একটা মানুষ কীভাবে এত দূরে থেকেও কারও জীবনের এতটা কাছের হয়ে যেতে পারে! তুমি আমার থেকে কত দূরে, অথচ আমার প্রতিদিনের ভাবনা, হাসি, স্বপ্ন আর অনুভূতির কতটা জুড়ে আছো, সেটা হয়তো তোমাকে বলে বোঝাতে পারব না।
 
 আমাদের দেখা হয়েছে মাত্র একবার। কিন্তু সেই একবারের দেখা আমার কাছে শুধু একটা দিনের স্মৃতি নয়, বরং অসংখ্য দিনের ভালো লাগার একটা সুন্দর অংশ। সেই মুহূর্তগুলো মনে পড়লে মনে হয়, ইশ! যদি সময়টা আরেকটু থেমে থাকত, যদি তোমার সঙ্গে আরও কিছুক্ষণ কাটাতে পারতাম!
 
@@ -82,24 +992,413 @@ Rimi, আমার একটা ছোট্ট স্বপ্ন আছে। 
 তুমি ভালো থেকো, নিজের যত্ন নিও, মন খারাপ হলে আমাকে বলো। আর কখনো যদি মনে হয় আমি দূরে আছি, মনে রেখো—আমাদের সেই একবারের দেখা আমার কাছে এখনো কতটা মূল্যবান।
 
 একদিন এই দূরত্বের গল্প শেষ হবে, আর শুরু হবে একসঙ্গে কাটানো নতুন নতুন স্মৃতির গল্প।</div>
-<p class="sign">ইতি,<br>তোমার Shuvo Islam ❤️</p>
-<div class="center"><button onclick="restart()">আবার শুরু থেকে দেখো ↻</button></div></section>
-</div><footer>Made with care · Shuvo → Rimi 🌷</footer>
+
+    <p class="sign">
+      ইতি,<br>
+      তোমার Shuvo Islam ❤️
+    </p>
+
+    <div class="center">
+      <button onclick="restart()">
+        আবার শুরু থেকে দেখো ↻
+      </button>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  Made with care
+  <span class="footer-heart">♥</span>
+  Shuvo → Rimi 🌷
+</footer>
+
 </main>
+
 <script>
-const steps=[...document.querySelectorAll('.step')];let current=0;
-function show(n){current=n;steps.forEach((s,i)=>s.classList.toggle('active',i===n));document.getElementById('progress').style.width=((n+1)/steps.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
-function next(){if(current<steps.length-1)show(current+1)}
-function restart(){show(0)}
-function choose(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);btn.style.background='linear-gradient(120deg,#bd9acb,#e69fbd)';setTimeout(next,450)}
-const names=['My Princess','My Moon','My Sunshine','Sweet Rimi','My Queen','Cutie Pie','My Angel','My Heart','My Doll','My Happiness','Jaan','Pakhi','Mishti','Babu','Amar Shanti'];
-const emojis=['💗','💕','💖','🌷','🥰','✨','😘','🦋','🌸','❤️','🌙','🎀'];
-const box=document.getElementById('lovebox'),frag=document.createDocumentFragment();
-for(let i=1;i<=1000;i++){let d=document.createElement('div');d.textContent=i+'. Love You, '+names[(i-1)%names.length]+' '+emojis[(i-1)%emojis.length];frag.appendChild(d)}box.appendChild(frag);
-const heart=document.getElementById('heart'),fill=document.querySelector('#meter span'),pct=document.getElementById('pct');let start=null,raf=null,done=false;
-function stop(){if(done)return;start=null;if(raf)cancelAnimationFrame(raf);fill.style.width='0%';pct.textContent='0%';}
-function tick(t){if(start===null)start=t;let p=Math.min(100,((t-start)/5000)*100);fill.style.width=p+'%';pct.textContent=Math.floor(p)+'%';if(p>=100){done=true;heart.textContent='♥';setTimeout(next,450)}else{raf=requestAnimationFrame(tick)}}
-heart.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();start=null;raf=requestAnimationFrame(tick)});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>heart.addEventListener(ev,stop));
+
+/* =========================================
+   01. STEP SYSTEM
+========================================= */
+
+const steps = Array.from(
+  document.querySelectorAll(".step")
+);
+
+let current = 0;
+
+const progress = document.getElementById("progress");
+const stepLabel = document.getElementById("stepLabel");
+const stepPercent = document.getElementById("stepPercent");
+
+function show(index) {
+
+  if (index < 0 || index >= steps.length) {
+    return;
+  }
+
+  current = index;
+
+  steps.forEach((step, i) => {
+    step.classList.toggle("active", i === index);
+  });
+
+  const percent = Math.round(
+    ((index + 1) / steps.length) * 100
+  );
+
+  progress.style.width = percent + "%";
+
+  stepLabel.textContent =
+    "Step " + (index + 1) + " of " + steps.length;
+
+  stepPercent.textContent = percent + "%";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+function next() {
+  if (current < steps.length - 1) {
+    show(current + 1);
+  }
+}
+
+function restart() {
+
+  document.querySelectorAll(".choices").forEach(group => {
+
+    group.querySelectorAll("button").forEach(button => {
+      button.disabled = false;
+      button.classList.remove("selected");
+    });
+
+  });
+
+  show(0);
+
+}
+
+/* =========================================
+   02. QUESTION BUTTONS
+========================================= */
+
+function choose(button) {
+
+  const group = button.parentElement;
+
+  group.querySelectorAll("button").forEach(item => {
+    item.disabled = true;
+    item.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  setTimeout(() => {
+    next();
+  }, 650);
+
+}
+
+/* =========================================
+   03. 1000 LOVE YOU MESSAGES
+========================================= */
+
+const names = [
+  "My Princess",
+  "My Moon",
+  "My Sunshine",
+  "Sweet Rimi",
+  "My Queen",
+  "Cutie Pie",
+  "My Angel",
+  "My Heart",
+  "My Doll",
+  "My Happiness",
+  "Jaan",
+  "Pakhi",
+  "Mishti",
+  "Babu",
+  "Amar Shanti"
+];
+
+const emojis = [
+  "💗",
+  "💕",
+  "💖",
+  "🌷",
+  "🥰",
+  "✨",
+  "😘",
+  "🦋",
+  "🌸",
+  "❤️",
+  "🌙",
+  "🎀"
+];
+
+const loveBox = document.getElementById("lovebox");
+
+const fragment = document.createDocumentFragment();
+
+for (let i = 1; i <= 1000; i++) {
+
+  const line = document.createElement("div");
+
+  const name = names[
+    (i - 1) % names.length
+  ];
+
+  const emoji = emojis[
+    (i - 1) % emojis.length
+  ];
+
+  line.textContent =
+    i + ". Love You, " + name + " " + emoji;
+
+  fragment.appendChild(line);
+
+}
+
+loveBox.appendChild(fragment);
+
+/* =========================================
+   04. HEART HOLDING SYSTEM
+========================================= */
+
+const heart = document.getElementById("heart");
+
+const fill = document.getElementById("fill");
+
+const percentage = document.getElementById("pct");
+
+const heartStatus = document.getElementById("heartStatus");
+
+let holdStart = null;
+let animationFrame = null;
+let completed = false;
+
+const HOLD_TIME = 5000;
+
+function resetHeart() {
+
+  if (completed) {
+    return;
+  }
+
+  holdStart = null;
+
+  if (animationFrame !== null) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+
+  fill.style.width = "0%";
+
+  percentage.textContent = "0%";
+
+  heart.textContent = "♡";
+
+  heartStatus.textContent =
+    "আঙুল ছেড়ে দিয়েছো! আবার চেষ্টা করো 💗";
+
+}
+
+function updateHeart(time) {
+
+  if (holdStart === null) {
+    holdStart = time;
+  }
+
+  const elapsed = time - holdStart;
+
+  const value = Math.min(
+    100,
+    (elapsed / HOLD_TIME) * 100
+  );
+
+  fill.style.width = value + "%";
+
+  percentage.textContent =
+    Math.floor(value) + "%";
+
+  heartStatus.textContent =
+    "আর একটু ধরে রাখো... 💕";
+
+  if (value >= 100) {
+
+    completed = true;
+
+    heart.textContent = "♥";
+
+    heart.classList.add("completed");
+
+    heartStatus.textContent =
+      "Yay! তোমার ভালোবাসার দরজা খুলে গেছে! 💗";
+
+    animationFrame = null;
+
+    setTimeout(next, 900);
+
+    return;
+
+  }
+
+  animationFrame =
+    requestAnimationFrame(updateHeart);
+
+}
+
+function startHeart(event) {
+
+  if (completed || animationFrame !== null) {
+    return;
+  }
+
+  if (event && event.cancelable) {
+    event.preventDefault();
+  }
+
+  holdStart = null;
+
+  heartStatus.textContent =
+    "ভালোবাসা জমা হচ্ছে... 💗";
+
+  animationFrame =
+    requestAnimationFrame(updateHeart);
+
+}
+
+heart.addEventListener(
+  "pointerdown",
+  startHeart
+);
+
+heart.addEventListener(
+  "pointerup",
+  resetHeart
+);
+
+heart.addEventListener(
+  "pointercancel",
+  resetHeart
+);
+
+heart.addEventListener(
+  "lostpointercapture",
+  resetHeart
+);
+
+heart.addEventListener("keydown", event => {
+
+  if (
+    event.key === "Enter" ||
+    event.key === " "
+  ) {
+
+    event.preventDefault();
+
+    startHeart(event);
+
+  }
+
+});
+
+heart.addEventListener("keyup", event => {
+
+  if (
+    event.key === "Enter" ||
+    event.key === " "
+  ) {
+
+    resetHeart();
+
+  }
+
+});
+
+/* =========================================
+   05. FLOATING HEART GENERATOR
+========================================= */
+
+const floatingArea =
+  document.getElementById("floatingHearts");
+
+const floatingEmojis = [
+  "💗",
+  "💕",
+  "🌸",
+  "💖",
+  "✨"
+];
+
+function createFloatingHeart() {
+
+  const item = document.createElement("span");
+
+  item.className = "floating-heart";
+
+  item.textContent =
+    floatingEmojis[
+      Math.floor(
+        Math.random() * floatingEmojis.length
+      )
+    ];
+
+  item.style.left =
+    Math.random() * 100 + "vw";
+
+  item.style.animationDuration =
+    (8 + Math.random() * 6) + "s";
+
+  item.style.fontSize =
+    (13 + Math.random() * 14) + "px";
+
+  floatingArea.appendChild(item);
+
+  setTimeout(() => {
+    item.remove();
+  }, 15000);
+
+}
+
+for (let i = 0; i < 9; i++) {
+
+  setTimeout(() => {
+    createFloatingHeart();
+  }, i * 800);
+
+}
+
+setInterval(createFloatingHeart, 1800);
+
+/* =========================================
+   06. PHOTO FALLBACK
+========================================= */
+
+const couplePhoto =
+  document.getElementById("couplePhoto");
+
+couplePhoto.addEventListener("error", () => {
+
+  couplePhoto.alt =
+    "ছবিটি লোড হয়নি। ছবির লিংকটি পরীক্ষা করো।";
+
+  couplePhoto.style.minHeight = "150px";
+
+});
+
+/* =========================================
+   07. INITIALIZE WEBSITE
+========================================= */
+
+show(0);
+
 </script>
-</body></html>
+
+</body>
+</html>
